@@ -8,6 +8,8 @@ The brand is the studio. The $497 public-page look is the first paid step, not t
 
 ## Open it locally
 
+Node.js 22.12 or newer. CI uses Node.js 26, the current Active LTS. No environment variables — the Pages base path is `/owl-offers-door/` in `vite.config.ts`.
+
 ```bash
 npm install
 npm run dev
@@ -15,14 +17,14 @@ npm run dev
 
 Then open http://localhost:5173/owl-offers-door/ (the GitHub Pages base path).
 
-Preview the GitHub Pages build (base path `/owl-offers-door/`):
-
 ```bash
+npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
 
-Preview serves the site at http://localhost:4173/owl-offers-door/.
+`npm run build` typechecks, writes the static site to `docs/`, and copies that build to the repo root. Preview serves it at http://localhost:4173/owl-offers-door/. There is no separate linter; `typecheck` is strict TypeScript (`noUnusedLocals`, `noUnusedParameters`).
 
 ## Routes
 
@@ -41,7 +43,7 @@ Intake composes `mailto:owloffersofficial@gmail.com`. No checkout, Stripe, Kit, 
 Two publish options:
 
 1. **Branch root** (current) — Settings → Pages → Deploy from a branch → `main` / `/`. Commit the built `index.html`, `404.html`, and `assets/`.
-2. **GitHub Actions** — `.github/workflows/pages.yml` builds on push to `main`. Settings → Pages → Source: GitHub Actions.
+2. **GitHub Actions** — `.github/workflows/pages.yml` builds on push to `main` with Node.js 26. Settings → Pages → Source: GitHub Actions. Pull requests run `.github/workflows/ci.yml` (test and build, no deploy).
 
 Source lives in `app/`. Do not edit the root `index.html` by hand; it is generated.
 
