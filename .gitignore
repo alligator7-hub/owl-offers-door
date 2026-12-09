@@ -5,3 +5,11 @@ docs
 *.local
 .vite
 app/dist
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+coverage
+__pycache__/
+*.pyc
